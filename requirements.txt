@@ -1,0 +1,4 @@
+mediapipe
+pycaw
+pyautogui
+pillow
