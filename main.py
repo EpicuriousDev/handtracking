@@ -1,7 +1,7 @@
 import time
 import cv2
 import mediapipe as mp
-from gestures import finger_states
+from gestures import finger_states, classify
 
 BaseOptions = mp.tasks.BaseOptions
 HandLandmarker = mp.tasks.vision.HandLandmarker
@@ -33,7 +33,7 @@ with HandLandmarker.create_from_options(options) as landmarker:
             finger_tuple = finger_states(hand, handedness)
             cv2.putText(frame, str(finger_tuple), (int(hand[0].x * w), int(hand[0].y * h)), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
             cv2.putText(frame, f"Count: {sum(finger_tuple)}", (20, 40), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
-            
+            cv2.putText(frame, f"Identified gesture: {classify(finger_tuple)}", (20, 80), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
             for point in hand:
                 x = int(point.x * w)
                 y = int(point.y * h)
@@ -45,4 +45,5 @@ with HandLandmarker.create_from_options(options) as landmarker:
             break
     cap.release()
     cv2.destroyAllWindows()
-    
+
+

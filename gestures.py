@@ -1,4 +1,4 @@
-    
+
 def finger_states(hand: list, handedness: list) -> tuple:
     if handedness[0].category_name == "Right":
         if hand[4].x > hand[3].x:
@@ -33,3 +33,14 @@ def finger_states(hand: list, handedness: list) -> tuple:
 
     return (thumb, i_f, m_f, r_f, p_f)
 
+gestures = {(1, 0, 0, 0, 0): "Thumbs up", 
+        (0, 1, 0, 0, 0): "Raised index finger",
+        (0, 0, 1, 0, 0): "Middle finger pointing",
+        (0, 0, 0, 0, 1): "Pinky promise",
+        (0, 1, 0, 0, 1): "Rock on",
+        (1, 1, 0, 0, 1): "Love you",
+        (1, 1, 1, 1, 1): "Waving",
+        (0, 1, 1, 0, 0): "Victory/Peace"}
+def classify(hand_state: tuple) -> str:
+    return gestures.get(hand_state, "No identified gesture.") 
+    
