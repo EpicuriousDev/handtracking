@@ -30,10 +30,10 @@ with HandLandmarker.create_from_options(options) as landmarker:
 
         h, w = frame.shape[:2]
         for hand, handedness in zip(result.hand_landmarks, result.handedness):
-            finger_tuple = finger_states(hand, handedness)
+            finger_tuple = finger_states(hand)
             cv2.putText(frame, str(finger_tuple), (int(hand[0].x * w), int(hand[0].y * h)), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
             cv2.putText(frame, f"Count: {sum(finger_tuple)}", (20, 40), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
-            cv2.putText(frame, f"Identified gesture: {classify(finger_tuple)}", (20, 80), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
+            cv2.putText(frame, f"Identified gesture: {classify(finger_tuple, hand)}", (20, 80), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
             for point in hand:
                 x = int(point.x * w)
                 y = int(point.y * h)
