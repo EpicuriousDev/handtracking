@@ -14,6 +14,11 @@ options = HandLandmarkerOptions(
     num_hands=1,
 )
 
+connections = [(0,1), (1,2), (2,3), (3,4), (0,5),
+               (5,6), (6,7), (7,8), (5,9), (9,10),
+               (10,11), (11,12), (9,13), (13,14), (14,15),
+               (15,16), (0,17), (17,18), (18,19), (19,20),
+               (13,17)]
 with HandLandmarker.create_from_options(options) as landmarker:
     cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
 
@@ -30,15 +35,15 @@ with HandLandmarker.create_from_options(options) as landmarker:
 
         h, w = frame.shape[:2]
         for hand, handedness in zip(result.hand_landmarks, result.handedness):
+            pts = [(int(p.x * w), int(p.y * h)) for p in hand]
             finger_tuple = finger_states(hand)
             cv2.putText(frame, str(finger_tuple), (int(hand[0].x * w), int(hand[0].y * h)), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
             cv2.putText(frame, f"Count: {sum(finger_tuple)}", (20, 40), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
             cv2.putText(frame, f"Identified gesture: {classify(finger_tuple, hand)}", (20, 80), cv2.FONT_HERSHEY_COMPLEX, 1, (0, 255, 0), 3)
-            for point in hand:
-                x = int(point.x * w)
-                y = int(point.y * h)
-                
-                cv2.circle(frame, (x, y), 5, (0, 255, 0), -1)
+            for a, b in connections:
+                cv2.line(frame, pts[a], pts[b], (0,255,0), 1)
+            for point in pts:
+                cv2.circle(frame, point, 5, (0, 255, 0), -1)
         
         cv2.imshow("Hand gestures", frame)
         if cv2.waitKey(1) & 0xFF == ord("q"):
