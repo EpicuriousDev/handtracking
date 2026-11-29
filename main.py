@@ -44,6 +44,12 @@ with HandLandmarker.create_from_options(options) as landmarker:
                 cv2.line(frame, pts[a], pts[b], (0,255,0), 1)
             for point in pts:
                 cv2.circle(frame, point, 5, (0, 255, 0), -1)
+            x_min = min(x for x, y in pts)
+            x_max = max(x for x, y in pts)
+            y_min = min(y for x, y in pts)
+            y_max = max(y for x, y in pts)
+            cv2.rectangle(frame, (x_min - 20, y_min - 20), (x_max + 20, y_max + 20), (0, 255, 0), 2)
+
         
         cv2.imshow("Hand gestures", frame)
         if cv2.waitKey(1) & 0xFF == ord("q"):
