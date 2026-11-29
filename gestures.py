@@ -38,8 +38,13 @@ gestures = {
         (0, 0, 0, 0, 1): "Pinky promise",
         (0, 1, 0, 0, 1): "Rock on",
         (1, 1, 0, 0, 1): "Love you",
-        (1, 1, 1, 1, 1): "Waving",
-        (0, 1, 1, 0, 0): "Victory/Peace"}
+        (1, 1, 1, 1, 1): "Stop",
+        (0, 1, 1, 0, 0): "Victory/Peace",
+        (0, 0, 0, 0, 0): "Fist",
+        (1, 0, 0, 0, 1): "Call me",
+        (1, 1, 0, 0, 0): "L",
+        (1, 1, 1, 0, 0): "Pistol",
+        (0, 1, 1, 1, 0): "3 Finger Salute"}
 def classify(hand_state: tuple, hand) -> str:
     if hand_state == (1, 0, 0, 0, 0):
         th_dir = thumb_direction(hand)
