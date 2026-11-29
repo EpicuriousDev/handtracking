@@ -51,7 +51,10 @@ def classify(hand_state: tuple, hand) -> str:
             return "Thumbs down"
 
     else:   
-        return gestures.get(hand_state, "No identified gesture.")
+        
+            if is_ok_sign(hand, hand_state):
+                return "Ok sign"
+            return gestures.get(hand_state, "No identified gesture.")
 
 def dist(a, b):
     distance = math.hypot((a.x -b.x), (a.y - b.y))
@@ -67,3 +70,12 @@ def thumb_direction(hand) -> str:
             return "up"
         else:
             return "down"
+
+def is_ok_sign(hand, states) -> bool:
+    gap = dist(hand[4], hand[8])
+    size = dist(hand[0], hand[9])
+    ratio = gap / size
+    if ratio < 0.25 and (states[2:] == (1, 1, 1)):
+        return True
+    else:
+        return False
